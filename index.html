@@ -1,74 +1,303 @@
 <!DOCTYPE html>
-<html>
+<html lang="my">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Forgive Me Baby ❤️</title>
 <style>
-body{
-    font-family: Arial, sans-serif;
-    text-align:center;
-    background:#ffe6f0;
-    margin-top:100px;
-}
-h1{ color:#ff4d88; }
-button{
-    padding:15px 30px;
-    font-size:20px;
-    margin:10px;
-    border:none;
-    border-radius:10px;
-    cursor:pointer;
-}
-.yes{ background:#4CAF50; color:white; }
-.no{ background:#ff4d4d; color:white; }
+    * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+    }
+    body {
+        font-family: Arial, sans-serif, 'Noto Sans Myanmar';
+        text-align: center;
+        background: linear-gradient(135deg, #ffe6f0 0%, #ffccd5 100%);
+        min-height: 100vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        overflow-x: hidden;
+        position: relative;
+        padding: 20px;
+        color: #333;
+    }
+
+    /* နောက်ခံတွင် ပျံသန်းနေမည့် အလှဆင် နှလုံးသားများ */
+    .bg-hearts {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        overflow: hidden;
+        z-index: 1;
+        pointer-events: none;
+    }
+
+    .heart-float {
+        position: absolute;
+        display: block;
+        list-style: none;
+        width: 20px;
+        height: 20px;
+        background: rgba(255, 77, 136, 0.2);
+        animation: animate-heart 20s linear infinite;
+        bottom: -150px;
+        clip-path: path('M12,21.35L10.55,20.03C5.4,15.36 2,12.27 2,8.5C2,5.41 4.42,3 7.5,3C9.24,3 10.91,3.81 12,5.08C13.09,3.81 14.76,3 16.5,3C19.58,3 22,5.41 22,8.5C22,12.27 18.6,15.36 13.45,20.03L12,21.35Z');
+    }
+
+    @keyframes animate-heart {
+        0% {
+            transform: translateY(0) rotate(0deg) scale(1);
+            opacity: 0.8;
+        }
+        100% {
+            transform: translateY(-1100px) rotate(360deg) scale(1.5);
+            opacity: 0;
+        }
+    }
+
+    /* ချစ်စဖွယ် Glassmorphism ကတ်ပြားဒီဇိုင်း */
+    .card {
+        background: rgba(255, 255, 255, 0.88);
+        backdrop-filter: blur(10px);
+        -webkit-backdrop-filter: blur(10px);
+        border: 2px solid rgba(255, 255, 255, 0.6);
+        padding: 35px 25px;
+        border-radius: 24px;
+        box-shadow: 0 10px 30px rgba(255, 77, 136, 0.15);
+        width: 100%;
+        max-width: 460px;
+        z-index: 10;
+        position: relative;
+        animation: popIn 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    }
+
+    @keyframes popIn {
+        0% { transform: scale(0.85); opacity: 0; }
+        100% { transform: scale(1); opacity: 1; }
+    }
+
+    /* ခေါင်းစဉ်နှင့် စာသားများ */
+    h1 { 
+        color: #ff4d88; 
+        font-size: 26px;
+        margin-bottom: 15px;
+    }
+
+    /* စာနာမှုအပြည့်ရှိသော တောင်းပန်စာတို */
+    .letter-box {
+        font-size: 15px;
+        color: #444;
+        line-height: 1.8;
+        margin-bottom: 20px;
+        background: rgba(255, 255, 255, 0.6);
+        padding: 20px;
+        border-radius: 16px;
+        border-left: 4px solid #ff4d88;
+        text-align: left;
+        max-height: 320px;
+        overflow-y: auto;
+        box-shadow: inset 0 2px 6px rgba(0,0,0,0.02);
+    }
+
+    /* Scrollbar Design */
+    .letter-box::-webkit-scrollbar {
+        width: 4px;
+    }
+    .letter-box::-webkit-scrollbar-thumb {
+        background: #ff4d88;
+        border-radius: 4px;
+    }
+
+    .letter-salutation {
+        font-weight: bold;
+        color: #ff3366;
+        font-size: 17px;
+        margin-bottom: 10px;
+        display: block;
+    }
+
+    .letter-body {
+        margin-bottom: 12px;
+    }
+
+    .letter-closing {
+        font-weight: bold;
+        display: block;
+        margin-top: 15px;
+        color: #ff3366;
+    }
+
+    /* dynamic-msg */
+    p.dynamic-msg {
+        color: #e91e63;
+        font-size: 17px;
+        font-weight: bold;
+        margin-bottom: 20px;
+        min-height: 50px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        transition: opacity 0.15s ease;
+    }
+
+    /* ခလုတ်များ ပုံစံ */
+    .btn-group {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        gap: 15px;
+        min-height: 70px;
+    }
+
+    button {
+        padding: 14px 28px;
+        font-size: 18px;
+        font-weight: bold;
+        border: none;
+        border-radius: 50px;
+        cursor: pointer;
+        box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+        transition: transform 0.2s, box-shadow 0.2s;
+        user-select: none;
+        -webkit-user-select: none;
+    }
+
+    button:active {
+        transform: scale(0.95);
+    }
+
+    .yes { 
+        background: linear-gradient(135deg, #4CAF50 0%, #45a049 100%); 
+        color: white; 
+        z-index: 10;
+    }
+    .yes:hover {
+        box-shadow: 0 6px 20px rgba(76, 175, 80, 0.3);
+        transform: translateY(-1px);
+    }
+
+    .no { 
+        background: linear-gradient(135deg, #ff4d4d 0%, #ff3333 100%); 
+        color: white; 
+        position: relative;
+        z-index: 20;
+        transition: transform 0.1s linear;
+    }
 </style>
 </head>
 <body>
-<h1>🥺 Forgive Me, Baby ❤️</h1>
-<p>ကို့ကို ခွင့်လွှတ်ပေးပါနော် 🥹💖</p>
 
-<button class="yes" onclick="forgive()">YES ❤️</button>
-<button class="no" id="noBtn">NO 😢</button>
+    <!-- နောက်ခံ နှလုံးသားအလှဆင်ခြင်း -->
+    <ul class="bg-hearts" id="heartsBg"></ul>
 
-<script>
-const messages = [
-  "🥺 Baby... ခွင့်လွှတ်ပေးပါနော်...",
-  "😔 ကို တကယ်စိတ်မကောင်းပါဘူး...",
-  "💔 Baby စိတ်ဆိုးနေတာ မကြိုက်ဘူး...",
-  "🥹 ကို့ကို စကားပြန်ပြောပါနော်...",
-  "🌹 Baby ရဲ့ အပြုံးလေးကို လွမ်းနေတယ်...",
-  "😭 တောင်းပန်ပါတယ်...",
-  "❤️ နောက်တစ်ခေါက် အခွင့်အရေးပေးပါ...",
-  "🤭 NO က ဖမ်းမမိဘူးနော်...",
-  "😍 Baby က အရမ်းချစ်ဖို့ကောင်းတယ်...",
-  "💖 Please forgive me, Baby..."
-];
+    <!-- အဓိက ကတ်ပြား -->
+    <div class="card" id="mainCard">
+        <h1>🥺 Forgive Me, Baby ❤️</h1>
+        
+        <!-- စာနာမှုအပြည့်ရှိသော တောင်းပန်စာလွှာ -->
+        <div class="letter-box">
+            <span class="letter-salutation">❤️ Dear Ma Baby ❤️</span>
+            <p class="letter-body">ကို့အမှားကြောင့် ဘေဘီစိတ်ဆိုးသွားရလို့ တကယ်တောင်းပန်ပါတယ်။</p>
+            <p class="letter-body">ဘေဘီကို နာကျင်စေဖို့ ကို မရည်ရွယ်ခဲ့ပါဘူး။</p>
+            <p class="letter-body">ဖြစ်ခဲ့သမျှအတွက် ကို တကယ်စိတ်မကောင်းဖြစ်ရပါတယ်။</p>
+            <p class="letter-body">ကို့အတွက် ဘေဘီက အရမ်းအရေးကြီးတဲ့သူပါ။</p>
+            <p class="letter-body">နေ့တိုင်း ဘေဘီရဲ့အပြုံးလေးကို မြင်ချင်တယ်။</p>
+            <p class="letter-body">ဘေဘီနဲ့ ရယ်မောပြီး စကားပြောချင်တယ်။</p>
+            <p class="letter-body">ဘေဘီစိတ်မကောင်းဖြစ်နေတာကို မြင်ရတာ ကို့အတွက် ပိုနာကျင်ရပါတယ်။</p>
+            <p class="letter-body">ကို့ကို တစ်ခေါက်လောက် ထပ်ပြီး အခွင့်အရေးပေးပါနော်...</p>
+            <span class="letter-closing">I am truly sorry, Baby ❤️</span>
+        </div>
 
-const noBtn = document.getElementById("noBtn");
+        <p class="dynamic-msg" id="promptText">Will You Forgive Me? 🥺💖</p>
 
-noBtn.addEventListener("mouseover", () => {
-    const x = Math.random() * (window.innerWidth - 120);
-    const y = Math.random() * (window.innerHeight - 60);
+        <div class="btn-group">
+            <button class="yes" onclick="forgive()">YES ❤️</button>
+            <button class="no" id="noBtn">NO 😢</button>
+        </div>
+    </div>
 
-    noBtn.style.position = "absolute";
-    noBtn.style.left = x + "px";
-    noBtn.style.top = y + "px";
+    <script>
+        // နောက်ခံနှလုံးသားများ အလိုအလျောက်ဖန်တီးပေးခြင်း
+        const bg = document.getElementById('heartsBg');
+        for (let i = 0; i < 15; i++) {
+            const h = document.createElement('li');
+            h.classList.add('heart-float');
+            h.style.left = Math.random() * 100 + '%';
+            h.style.width = Math.random() * 25 + 15 + 'px';
+            h.style.height = h.style.width;
+            h.style.animationDelay = Math.random() * 12 + 's';
+            h.style.animationDuration = Math.random() * 18 + 12 + 's';
+            bg.appendChild(h);
+        }
 
-    const msg = messages[Math.floor(Math.random() * messages.length)];
-    document.querySelector("p").innerText = msg;
-});
+        // စကားစုများ (လူကြီးမင်း ပေးထားသော စာသားအတိုင်း တိကျစွာ ထည့်သွင်းထားပါသည်)
+        const messages = [
+            "🥺 Baby... ခွင့်လွှတ်ပေးပါနော်...",
+            "😔 ကို တကယ်စိတ်မကောင်းပါဘူး...",
+            "💔 Baby စိတ်ဆိုးနေတာ မကြိုက်ဘူး...",
+            "🥹 ကို့ကို စကားပြန်ပြောပါနော်...",
+            "🌹 Baby ရဲ့ အပြုံးလေးကို လွမ်းနေတယ်...",
+            "😭 တောင်းပန်ပါတယ်...",
+            "❤️ နောက်တစ်ခေါက် အခွင့်အရေးပေးပါ...",
+            "🤭 NO က ဖမ်းမမိဘူးနော်...",
+            "😍 Baby က အရမ်းချစ်ဖို့ကောင်းတယ်...",
+            "💖 Please forgive me, Baby..."
+        ];
 
-function forgive() {
-  document.body.innerHTML = `
-  <div style="text-align:center;margin-top:100px">
-    <h1>🎉 Thank You Baby 🎉</h1>
-    <h2>🥰 You Made Me Happy Again ❤️</h2>
-    <p>ကို့ဘဝမှာ Baby က အရေးကြီးဆုံးပါ 💖</p>
-    <p>🌹 I Love You 🌹</p>
-  </div>
-  `;
-}
-</script>
+        const noBtn = document.getElementById("noBtn");
+        const promptText = document.getElementById("promptText");
+
+        // မိုဘိုင်းလ်ဖုန်းနှင့် ကွန်ပျူတာ နှစ်မျိုးစလုံးအတွက် NO ခလုတ် ရှောင်ပြေးမည့်စနစ်
+        function dodgeButton(e) {
+            const padding = 20;
+            const btnWidth = noBtn.offsetWidth;
+            const btnHeight = noBtn.offsetHeight;
+
+            // ဖန်သားပြင်အပြင်ဘက် လုံးဝထွက်မသွားစေရန် စနစ်တကျ ကန့်သတ်တွက်ချက်ခြင်း
+            const maxX = window.innerWidth - btnWidth - padding * 2;
+            const maxY = window.innerHeight - btnHeight - padding * 2;
+
+            const randomX = Math.max(padding, Math.floor(Math.random() * maxX));
+            const randomY = Math.max(padding, Math.floor(Math.random() * maxY));
+
+            noBtn.style.position = "fixed";
+            noBtn.style.left = randomX + "px";
+            noBtn.style.top = randomY + "px";
+
+            // စာသားအသစ်များ တုံ့ပြန်ပြောင်းလဲပေးခြင်း
+            const randomMsg = messages[Math.floor(Math.random() * messages.length)];
+            
+            promptText.style.opacity = 0;
+            setTimeout(() => {
+                promptText.innerText = randomMsg;
+                promptText.style.opacity = 1;
+            }, 100);
+
+            if (e) {
+                e.preventDefault();
+            }
+        }
+
+        noBtn.addEventListener("mouseover", dodgeButton);
+        noBtn.addEventListener("touchstart", dodgeButton);
+        noBtn.addEventListener("pointerdown", dodgeButton);
+        noBtn.addEventListener("click", (e) => e.preventDefault());
+
+        // အောင်ပွဲခံစာမျက်နှာ (လူကြီးမင်း ပေးထားသော မူရင်း HTML နှင့် Text အတိုင်း)
+        function forgive() {
+            document.body.innerHTML = `
+            <div style="text-align:center;margin-top:100px">
+                <h1>🎉 Thank You Baby 🎉</h1>
+                <h2>🥰 You Made Me Happy Again ❤️</h2>
+                <p>ကို့ဘဝမှာ Baby က အရေးကြီးဆုံးပါ 💖</p>
+                <p>🌹 I Love You 🌹</p>
+            </div>
+            `;
+        }
+    </script>
 </body>
 </html>
